@@ -1,6 +1,6 @@
+use anyhow::Result;
 use axum::{Router, routing::get};
 use clap::Parser;
-use anyhow::Result;
 use tokio::runtime::LocalRuntime;
 
 /// My brain dump and personal blog
