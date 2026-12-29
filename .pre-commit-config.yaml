@@ -1,0 +1,36 @@
+repos:
+  - repo: builtin
+    hooks:
+      - id: trailing-whitespace
+      - id: check-added-large-files
+      - id: check-case-conflict
+      - id: check-illegal-windows-names
+      - id: end-of-file-fixer
+      - id: file-contents-sorter
+      - id: requirements-txt-fixer
+      - id: fix-byte-order-marker
+      - id: forbid-new-submodules
+      - id: check-json
+      - id: check-json5
+      - id: check-jsonc
+      - id: pretty-format-json
+      - id: check-toml
+      - id: check-vcs-permalinks
+      - id: check-yaml
+      - id: check-xml
+      # - id: deny-filename-pattern
+      # - id: deny-pattern
+      # - id: replace-pattern
+      # - id: require-filename-pattern
+      # - id: require-pattern
+      - id: mixed-line-ending
+      - id: normalize-indentation
+      - id: check-symlinks
+      - id: destroyed-symlinks
+      - id: check-merge-conflict
+      - id: detect-private-key
+      - id: no-commit-to-branch
+      - id: check-signed-commit
+      - id: check-commit-trailers
+      - id: check-shebang-scripts-are-executable
+      - id: check-executables-have-shebangs

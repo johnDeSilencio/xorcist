@@ -1,0 +1,58 @@
+name: Run pipeline
+
+on:
+  push:
+    branches:
+      - "feature/**"
+    paths:
+      - ".github/workflows/pipeline.yaml"
+      - "**.md"
+      - "**.toml"
+      - "**.rs"
+  pull_request:
+    types:
+      - opened
+      - reopened
+      - synchronize
+      - edited
+    paths:
+      - ".github/workflows/pipeline.yaml"
+      - "**.md"
+      - "**.toml"
+      - "**.rs"
+
+jobs:
+  pipeline:
+    name: Run pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: cachix/install-nix-action@v32.1.1
+        with:
+          nix_path: nixpkgs=channel:nixos-unstable
+      - uses: cachix/cachix-action@v18.0.0
+        with:
+          name: xorcist
+          authToken: "${{ secrets.CACHIX_AUTH_TOKEN }}"
+      - run: ./scripts/nix_run_pipeline.sh
+      - uses: actions/upload-artifact@v7.0.2
+        name: Archive release binary
+        with:
+          name: "xorcist_bin"
+          path: "./target/release/xorcist_bin"
+          # Don't compress file
+          archive: false
+      - uses: actions/upload-artifact@v7.0.2
+        name: Archive generated Rust documentation
+        with:
+          name: docs.zip
+          path: "./docs.zip"
+          # Don't compress file
+          archive: false
+      - uses: actions/upload-artifact@v7.0.2
+        name: Archive Software Bill of Materials (SBOM)
+        with:
+          name: sbom.cdx.json
+          path: "./xorcist.cdx.json"
+          # Don't compress file
+          archive: false

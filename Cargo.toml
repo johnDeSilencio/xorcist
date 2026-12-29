@@ -1,0 +1,63 @@
+[package]
+name = "xorcist"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "My brain dump and personal blog"
+documentation = "https://github.com/johnDeSilencio/xorcist"
+readme = "README.md"
+repository = "https://github.com/johnDeSilencio/xorcist"
+license = "MIT OR Apache-2.0"
+publish = false
+resolver = "3"
+
+[lib]
+name = "xorcist"
+path = "src/lib.rs"
+
+[[bin]]
+name = "xorcist_bin"
+path = "src/bin.rs"
+
+[dependencies]
+
+# Source: YouTube, No Boilerplate "Rust: Don't Panic"
+# https://youtu.be/usRlRCNIOG0?si=WnelvVMPwgQl07cj&t=363
+[lints.clippy]
+arithmetic_side_effects = "deny"
+as_conversions = "deny"
+exit = "deny"
+expect_used = "deny"
+indexing_slicing = "deny"
+nursery = { level = "deny", priority = -1 }
+panic = "deny"
+panic_in_result_fn = "deny"
+pedantic = { level = "deny", priority = -1 }
+unchecked_time_subtraction = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+unwrap_used = "deny"
+
+[profile.release]
+opt-level = 3
+debug = "limited"
+split-debuginfo = "unpacked"
+debug-assertions = true
+overflow-checks = true
+lto = "fat"
+panic = "unwind"
+incremental = false
+codegen-units = 1
+trim-paths = "object"
+
+[profile.debug]
+opt-level = 0
+debug = "full"
+split-debuginfo = "unpacked"
+debug-assertions = true
+overflow-checks = true
+lto = "off"
+panic = "unwind"
+incremental = true
+codegen-units = 256
+trim-paths = "object"
