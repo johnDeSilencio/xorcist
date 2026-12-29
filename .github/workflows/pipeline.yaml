@@ -7,6 +7,9 @@ on:
       - "main"
     paths:
       - ".github/workflows/pipeline.yaml"
+      - "flake.nix"
+      - "flake.lock"
+      - "justfile"
       - "**.md"
       - "**.toml"
       - "**.rs"
@@ -18,6 +21,9 @@ on:
       - edited
     paths:
       - ".github/workflows/pipeline.yaml"
+      - "flake.nix"
+      - "flake.lock"
+      - "justfile"
       - "**.md"
       - "**.toml"
       - "**.rs"
