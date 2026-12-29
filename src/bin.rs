@@ -1,6 +1,27 @@
-use xorcist::add;
+use axum::{Router, routing::get};
+use clap::Parser;
+use anyhow::Result;
 
-fn main() {
-    println!("Hello, world!");
-    println!("2 + 2 = {}", add(2, 2));
+/// My brain dump and personal blog
+#[derive(Parser)]
+struct Args {
+    /// The TCP port that the HTTP server should listen on
+    #[arg(short = 'p', long, default_value_t = 8080)]
+    http_port: u16,
+}
+
+#[tokio::main]
+async fn main() -> Result<()> {
+    let args = Args::parse();
+    let http_port = args.http_port;
+
+    println!("http_port: {http_port}");
+
+    let app = Router::new().route("/", get(|| async { "Hello world!" }));
+
+    let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{http_port}")).await?;
+
+    axum::serve(listener, app).await?;
+
+    Ok(())
 }
