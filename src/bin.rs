@@ -1,6 +1,7 @@
 use axum::{Router, routing::get};
 use clap::Parser;
 use anyhow::Result;
+use tokio::runtime::LocalRuntime;
 
 /// My brain dump and personal blog
 #[derive(Parser)]
@@ -10,8 +11,7 @@ struct Args {
     http_port: u16,
 }
 
-#[tokio::main]
-async fn main() -> Result<()> {
+fn main() -> Result<()> {
     let args = Args::parse();
     let http_port = args.http_port;
 
@@ -19,9 +19,13 @@ async fn main() -> Result<()> {
 
     let app = Router::new().route("/", get(|| async { "Hello world!" }));
 
-    let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{http_port}")).await?;
+    let rt = LocalRuntime::new()?;
 
-    axum::serve(listener, app).await?;
+    rt.block_on(async {
+        let listener = tokio::net::TcpListener::bind(format!("0.0.0.0:{http_port}")).await?;
 
-    Ok(())
+        axum::serve(listener, app).await?;
+
+        Ok(())
+    })
 }
