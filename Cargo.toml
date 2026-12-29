@@ -20,6 +20,10 @@ name = "xorcist_bin"
 path = "src/bin.rs"
 
 [dependencies]
+axum = "0.8.9"
+clap = { version = "4.6.10", features = ["derive"] }
+datastar = { version = "0.3.1", features = ["axum"] }
+tokio = { version = "1.55.1", features = ["rt-multi-thread", "macros"] }
 
 # Source: YouTube, No Boilerplate "Rust: Don't Panic"
 # https://youtu.be/usRlRCNIOG0?si=WnelvVMPwgQl07cj&t=363
