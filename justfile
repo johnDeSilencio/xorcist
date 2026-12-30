@@ -42,7 +42,7 @@ audit-release: build-release
         cargo audit bin ./target/release/xorcist_bin
 
 broken-links:
-        lychee --exclude-path ./target/ --offline .
+        lychee --root-dir . --exclude-path target/ --offline .
 
 sbom:
         cargo cyclonedx --format json

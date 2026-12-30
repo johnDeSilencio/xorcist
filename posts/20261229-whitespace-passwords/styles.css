@@ -1,0 +1,8 @@
+@font-face {
+    font-family: "Jacquard24";
+    src: url("/public/Jacquard24-Regular.ttf") format("truetype");
+}
+
+h1 {
+  font-family: "Jacquard24";
+}
