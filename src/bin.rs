@@ -5,8 +5,12 @@ use axum::{
     routing::{get, get_service},
 };
 use clap::Parser;
+use std::path::PathBuf;
 use tokio::runtime::LocalRuntime;
 use tower_http::services::ServeDir;
+
+const DEFAULT_PUBLIC_DIRECTORY: &str = "./public";
+const DEFAULT_POSTS_DIRECTORY: &str = "./posts";
 
 /// My brain dump and personal blog
 #[derive(Parser)]
@@ -14,16 +18,31 @@ struct Args {
     /// The TCP port that the HTTP server should listen on
     #[arg(short = 'p', long, default_value_t = 8080)]
     http_port: u16,
+
+    /// Path to the public assets directory (where the favicon is located, for instance)
+    #[arg(short, long)]
+    public_directory: Option<PathBuf>,
+
+    /// Path to the posts directory
+    #[arg(short, long)]
+    posts_directory: Option<PathBuf>,
 }
 
 fn main() -> Result<()> {
     let args = Args::parse();
     let http_port = args.http_port;
+    let public_directory = args
+        .public_directory
+        .unwrap_or_else(|| PathBuf::from(DEFAULT_PUBLIC_DIRECTORY));
+    let posts_directory = args
+        .posts_directory
+        .unwrap_or_else(|| PathBuf::from(DEFAULT_POSTS_DIRECTORY));
 
     let static_route =
-        Router::new().nest_service("/public", get_service(ServeDir::new("./public")));
+        Router::new().nest_service("/public", get_service(ServeDir::new(public_directory)));
 
-    let posts_route = Router::new().nest_service("/posts", get_service(ServeDir::new("./posts")));
+    let posts_route =
+        Router::new().nest_service("/posts", get_service(ServeDir::new(posts_directory)));
 
     println!("http_port: {http_port}");
 
