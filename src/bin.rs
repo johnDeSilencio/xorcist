@@ -1,7 +1,12 @@
 use anyhow::Result;
-use axum::{Router, routing::get};
+use axum::{
+    Router,
+    response::Html,
+    routing::{get, get_service},
+};
 use clap::Parser;
 use tokio::runtime::LocalRuntime;
+use tower_http::services::ServeDir;
 
 /// My brain dump and personal blog
 #[derive(Parser)]
@@ -15,9 +20,17 @@ fn main() -> Result<()> {
     let args = Args::parse();
     let http_port = args.http_port;
 
+    let static_route =
+        Router::new().nest_service("/public", get_service(ServeDir::new("./public")));
+
+    let posts_route = Router::new().nest_service("/posts", get_service(ServeDir::new("./posts")));
+
     println!("http_port: {http_port}");
 
-    let app = Router::new().route("/", get(|| async { "Hello world!" }));
+    let app = Router::new()
+        .merge(static_route)
+        .merge(posts_route)
+        .route("/", get(main_page));
 
     let rt = LocalRuntime::new()?;
 
@@ -28,4 +41,8 @@ fn main() -> Result<()> {
 
         Ok(())
     })
+}
+
+async fn main_page() -> Html<&'static str> {
+    Html("<a href=\"/posts/20261229-whitespace-passwords/index.html\">Whitespace Passwords</a>")
 }
