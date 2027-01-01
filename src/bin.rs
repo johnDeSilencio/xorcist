@@ -20,11 +20,11 @@ struct Args {
     http_port: u16,
 
     /// Path to the public assets directory (where the favicon is located, for instance)
-    #[arg(short, long)]
+    #[arg(long)]
     public_directory: Option<PathBuf>,
 
     /// Path to the posts directory
-    #[arg(short, long)]
+    #[arg(long)]
     posts_directory: Option<PathBuf>,
 }
 
